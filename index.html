@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gate 3 v2 · 14 镜双线法语预演</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0d10;
+      --card: #16181f;
+      --border: #2a2d38;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 14px 28px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .tc {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .player-box {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    video {
+      width: 100%;
+      max-height: 72vh;
+      display: block;
+      background: #000;
+    }
+    .section-title {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .cues {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cue-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .cue-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .links a {
+      color: #f59e0b;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Gate 3 v2 · 14 镜双线法语预演（41.93s）</h1>
+      <span id="tc" class="tc">00:00.0 / 00:41.9</span>
+    </header>
+
+    <div class="player-box">
+      <video
+        id="v"
+        controls
+        playsinline
+        webkit-playsinline
+        preload="metadata"
+        src="animatic_preview_fr_v2.mp4"
+      ></video>
+    </div>
+
+    <p class="section-title">双线关键节拍跳转</p>
+    <div class="cues">
+      <button class="cue-btn active" data-t="0">00:00 · 告别线：1929 客轮入乐与船舷抬头</button>
+      <button class="cue-btn" data-t="6.75">00:06 · 回忆线：暗车指触与百叶窗吻</button>
+      <button class="cue-btn" data-t="14.93">00:14 · 破框爆发：夜浪戴帽痛哭与孤轮</button>
+      <button class="cue-btn" data-t="22.03">00:22 · 转入回忆：窗映街景与携手漫步</button>
+      <button class="cue-btn" data-t="28.03">00:28 · 音乐高潮：光弦长廊 → Mei 眨眼</button>
+    </div>
+
+    <div class="links">
+      <span>1080×1920 · 24fps · 9.7MB</span>
+      <a href="animatic_preview_fr_v2.mp4" download="animatic_preview_fr_v2.mp4">直接下载 MP4</a>
+    </div>
+  </div>
+
+  <script>
+    const v = document.getElementById('v');
+    const tc = document.getElementById('tc');
+    const btns = Array.from(document.querySelectorAll('.cue-btn'));
+    const fmt = (s) => {
+      if (!Number.isFinite(s) || s < 0) return '00:00.0';
+      const m = Math.floor(s / 60);
+      const r = (s % 60).toFixed(1).padStart(4, '0');
+      return `${String(m).padStart(2, '0')}:${r}`;
+    };
+    const highlight = (t) => {
+      let cur = btns[0];
+      for (const b of btns) {
+        if (t >= Number(b.dataset.t)) cur = b;
+      }
+      for (const b of btns) b.classList.toggle('active', b === cur);
+    };
+    for (const b of btns) {
+      b.addEventListener('click', () => {
+        const t = Number(b.dataset.t);
+        v.currentTime = t;
+        v.play().catch(() => {});
+        highlight(t);
+      });
+    }
+    v.addEventListener('timeupdate', () => {
+      tc.textContent = `${fmt(v.currentTime)} / ${fmt(v.duration || 41.93)}`;
+      highlight(v.currentTime);
+    });
+    v.addEventListener('loadedmetadata', () => {
+      tc.textContent = `${fmt(0)} / ${fmt(v.duration)}`;
+    });
+  </script>
+</body>
+</html>
