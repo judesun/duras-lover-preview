@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Stage 4 · OPG 首尾帧动态样片试跑验收（2 镜）</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0d10;
+      --card: #16181f;
+      --border: #2a2d38;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 14px 36px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    }
+    .wrap { max-width: 440px; margin: 0 auto; }
+    h1 { font-size: 16px; margin: 0 0 6px; }
+    .sub { font-size: 12px; color: var(--muted); margin: 0 0 18px; line-height: 1.5; }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .shot-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--accent);
+    }
+    .shot-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+    video {
+      width: 100%;
+      max-height: 68vh;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+    .foot {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Stage 4 · OPG 首尾帧动态样片（2 镜试跑）</h1>
+    <p class="sub">Kling 2.5 Turbo Pro FLF2V（1076×1924 · 24fps · 5s 原始样片；终混时将按时间轴精准变速卡点）</p>
+
+    <div class="shot-card">
+      <div class="shot-title">样片 1 · shot_05a → shot_05b（海浪油彩溶变衔接）</div>
+      <div class="shot-desc">侧仰手掩 OPG 痛哭特写 → 帽檐化为乌云、深蓝油画海浪上涌将泪脸直接溶变为孤独雨轮</div>
+      <video controls playsinline webkit-playsinline loop preload="metadata" src="pilot_shot_05a.mp4"></video>
+      <div class="foot">
+        <span>FLF2V · 5.08s</span>
+        <a href="pilot_shot_05a.mp4" download="pilot_shot_05a.mp4">下载原片</a>
+      </div>
+    </div>
+
+    <div class="shot-card">
+      <div class="shot-title">样片 2 · shot_06c（夜街并行 → 男主消散 → 女主独行）</div>
+      <div class="shot-desc">1929 旧西贡夜街男女主逆光正面走来 → 白西装男主在暖金玻璃油彩中蒸发消融 → 女主独行</div>
+      <video controls playsinline webkit-playsinline loop preload="metadata" src="pilot_shot_06c.mp4"></video>
+      <div class="foot">
+        <span>FLF2V · 5.08s</span>
+        <a href="pilot_shot_06c.mp4" download="pilot_shot_06c.mp4">下载原片</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
