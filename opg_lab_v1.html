@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Petrov OPG 三路线实测工作台（中间形变帧 × V2V 转绘 × Vidu）</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --card: #151821;
+      --card2: #1c202c;
+      --border: #2a2f3d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5b869;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 14px 52px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 19px; margin: 0 0 6px; }
+    .sub { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .section h2 { font-size: 15.5px; margin: 0 0 10px; color: var(--accent); }
+    .section h3 { font-size: 13.5px; margin: 14px 0 6px; color: #fff; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #232838;
+      color: var(--accent);
+      border: 1px solid #3b3528;
+      margin-right: 6px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .item {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item.rec { border-color: var(--accent); }
+    img, video { width: 100%; border-radius: 8px; background: #000; display: block; }
+    .title { font-size: 13px; font-weight: 600; }
+    .desc { font-size: 12px; color: var(--muted); }
+    .dl-btn, .copy-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .copy-btn { background: #334155; color: #f8fafc; }
+    .copy-btn.copied { background: #16a34a; color: #fff; }
+    .prompt-box {
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 12.5px;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+      margin: 6px 0 8px;
+    }
+    ul { margin: 6px 0 0 18px; padding: 0; font-size: 12.5px; color: var(--muted); }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Aleksandr Petrov OPG · 三路线实测工作台</h1>
+    <p class="sub">专治“画风不够 OPG / 人物静止 / 转场变普通叠化”：一页集成【路线 2 中间形变帧】+【路线 3 Vidu 低价首尾帧测试包】+【路线 1 V2V 玻璃油画转绘对比与 Runway 免费测试包】。</p>
+
+    <!-- ROUTE 2 -->
+    <div class="section">
+      <h2>路线 2：Nano Banana 3 · 05a → 05b 中间油彩形变帧（专治双影叠化！）</h2>
+      <p class="desc" style="margin-bottom:10px;">共生成 3 版彼得罗夫式单层玻璃形变过渡帧（均完全摒弃透明叠化，让帽檐直接化乌云、泪颜溶成海雾天光、浪涛漫过双辫浮现小船）。<strong>推荐首选 B 版（形变张力最强）或 C 版（雨幕衔接最丝滑）</strong>：</p>
+      <div class="grid3">
+        <div class="item">
+          <img src="opg_lab/shot_05a_start.png" alt="05a start" />
+          <div class="title"><span class="badge">起点 0%</span>shot_05a_start.png</div>
+          <a class="dl-btn" href="opg_lab/shot_05a_start.png" download="shot_05a_start.png">下载起点帧 05a</a>
+        </div>
+        <div class="item">
+          <img src="opg_lab/shot_05a_mid_a.png" alt="mid A" />
+          <div class="title"><span class="badge">中间帧 A · 45%</span>shot_05a_mid_a.png</div>
+          <div class="desc">帽檐右侧被指腹抹开化入风暴云，闭眼泪颜溶出小船与海浪。</div>
+          <a class="dl-btn" href="opg_lab/shot_05a_mid_a.png" download="shot_05a_mid_a.png">下载中间帧 A</a>
+        </div>
+        <div class="item rec">
+          <img src="opg_lab/shot_05a_mid_b.png" alt="mid B" />
+          <div class="title"><span class="badge">首选推荐 · 55%</span>shot_05a_mid_b.png</div>
+          <div class="desc">最具彼得罗夫爆发力：帽顶炸开化作赭红阴云，巨浪涌过裙摆，小船从雾中浮现！</div>
+          <a class="dl-btn" href="opg_lab/shot_05a_mid_b.png" download="shot_05a_mid_b.png">下载中间帧 B（推荐）</a>
+        </div>
+        <div class="item">
+          <img src="opg_lab/shot_05a_mid_c.png" alt="mid C" />
+          <div class="title"><span class="badge">中间帧 C · 60%</span>shot_05a_mid_c.png</div>
+          <div class="desc">细密斜雨笼罩全画幅，下半部分已完全化作 05b 同款墨青海面。</div>
+          <a class="dl-btn" href="opg_lab/shot_05a_mid_c.png" download="shot_05a_mid_c.png">下载中间帧 C</a>
+        </div>
+        <div class="item">
+          <img src="opg_lab/shot_05b_end.png" alt="05b end" />
+          <div class="title"><span class="badge">终点 100%</span>shot_05b_end.png</div>
+          <a class="dl-btn" href="opg_lab/shot_05b_end.png" download="shot_05b_end.png">下载终点帧 05b</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUTE 3 -->
+    <div class="section">
+      <h2>路线 3：Vidu（vidu.cn）首尾帧两段接力实测（极低成本：¥1–3 / 条！）</h2>
+      <ul>
+        <li><strong>已核验价格</strong>：Vidu Q3-Turbo 720p 首尾帧低至 <strong>¥0.19/秒（错峰）～ ¥0.38/秒（正常）</strong>，5 秒仅约 ¥1–2 元（约为即梦 Seedance 2.5 的 1/20！）；Q3-Pro 720p 也仅 ¥0.63/秒（5 秒 ¥3.15）。</li>
+        <li><strong>最佳测法（两段各 3–4s，彻底消灭叠化）</strong>：
+          <br />• <strong>段 1</strong>：首帧传 <code>shot_05a_start.png</code> → 尾帧传 <code>shot_05a_mid_b.png</code>（模型被迫演出真实痛哭动作 + 油彩物理冲刷形变！）
+          <br />• <strong>段 2</strong>：首帧传 <code>shot_05a_mid_b.png</code> → 尾帧传 <code>shot_05b_end.png</code>（残余帽影与海浪彻底化作暴雨阴云与孤轮！）
+        </li>
+      </ul>
+
+      <h3>Vidu 段 1 提示词（05a_start → 05a_mid_b，推荐 4s / 运动幅度选“中或大”）</h3>
+      <div class="prompt-box" id="vidu1">亚历山大·彼得罗夫（Aleksandr Petrov）背光磨砂玻璃手绘油画动画（OPG），粗粝指腹涂抹质感，严禁变成高清实拍或简单透明叠化。开头女主紧闭双眼悲痛抽泣，双肩明显起伏，晶莹泪水顺着指抹油画脸颊滑落，贴在脸颊下方的手温柔向上轻抚面颊（不碰帽檐）；随后狂暴的深蓝白沫湿油画海浪从下方猛然涌起，冲刷过她的裙摆与双辫，前倾的浅玫瑰米色平顶宽黑带礼帽被湿油彩向上抹开化作翻涌的暗褐风暴云，脸庞在背光玻璃白雾中渐渐溶开，远方海平线浮现渺小的1929白舱邮轮。</div>
+      <button class="copy-btn" onclick="copyText('vidu1', this)">一键复制 Vidu 段 1 提示词</button>
+
+      <h3>Vidu 段 2 提示词（05a_mid_b → 05b_end，推荐 3–4s）</h3>
+      <div class="prompt-box" id="vidu2">亚历山大·彼得罗夫背光磨砂玻璃手绘油画动画，粗粝湿油彩连续涂抹形变，严禁透明叠化。画面上方的浅玫瑰帽影与暗色油彩彻底向上翻卷扩散成低垂厚重的铅灰赭褐暴雨阴云，细密斜雨划过磨砂玻璃；中景残留的朦胧人影与手完全化作发光的雨雾天光，下半身与双辫彻底平铺为沉重涌动的墨青海浪，最终只留下辽阔暴雨海面上一艘孤独航行的渺小1929白舱邮轮，黑烟微飘。</div>
+      <button class="copy-btn" onclick="copyText('vidu2', this)">一键复制 Vidu 段 2 提示词</button>
+    </div>
+
+    <!-- ROUTE 1 -->
+    <div class="section">
+      <h2>路线 1：V2V 视频转绘（保留 Kling v2 流畅动态 + 覆写 Petrov 玻璃油画）</h2>
+
+      <h3>1A. 本地已跑通实机样片：NB3 逐帧接力玻璃油画 V2V（6fps 手绘节奏 vs Kling v2）</h3>
+      <div class="item" style="margin-bottom:12px;">
+        <video controls playsinline webkit-playsinline loop preload="metadata" src="opg_lab/v2v_nb3_compare_08a1.mp4"></video>
+        <div class="title">v2v_nb3_compare_08a1.mp4（左：Kling v2 动态底片 ｜ 右：NB3 逐帧接力 6fps OPG）</div>
+        <div class="desc"><strong>诚实复盘</strong>：时间连贯性与 6fps 手绘停格节奏极稳（零闪烁、动作 100% 保留），但因为直接喂入清晰底片，NB3 仍会紧贴原片边缘临摹、抽象度还不够粗犷（约 70 分）。想拿到 95 分“粗犷抽象玻璃油画重绘”，建议同步用下方 1B 的 <strong>Runway Aleph 2.0 免费额度（$0）</strong> 测一条做最终对照！</div>
+      </div>
+
+      <h3>1B. Runway Aleph 2.0 V2V 免费实测包（新号自带 125 免费积分 = 免费测 1 条 4 秒！）</h3>
+      <p class="desc" style="margin-bottom:8px;">Runway 免费账号一次性送 <strong>125 credits</strong>；Aleph 2.0 视频转绘约 <strong>28 credits/秒</strong>，下面两段我已精准重定时为 <strong>4.0 秒（仅耗 112 credits ≤ 125，完全免费实测！）</strong>：</p>
+      <div class="grid2">
+        <div class="item">
+          <video controls playsinline webkit-playsinline preload="metadata" src="opg_lab/v2v_src_shot_05a_4s.mp4"></video>
+          <div class="title">v2v_src_shot_05a_4s.mp4（4.0s 动态哭泣→孤轮底片）</div>
+          <a class="dl-btn" href="opg_lab/v2v_src_shot_05a_4s.mp4" download="v2v_src_shot_05a_4s.mp4">下载 05a 4s 动态底片</a>
+        </div>
+        <div class="item">
+          <video controls playsinline webkit-playsinline preload="metadata" src="opg_lab/v2v_src_shot_08a_1_4s.mp4"></video>
+          <div class="title">v2v_src_shot_08a_1_4s.mp4（4.0s 长廊慢镜大步底片）</div>
+          <a class="dl-btn" href="opg_lab/v2v_src_shot_08a_1_4s.mp4" download="v2v_src_shot_08a_1_4s.mp4">下载 08a_1 4s 动态底片</a>
+        </div>
+      </div>
+      <div class="prompt-box" id="runwayp">Transform this entire video into authentic 1990s Aleksandr Petrov oil-paints-on-sheets-of-glass (OPG) hand-painted animation ("My Love" 2006 / "The Old Man and the Sea" 1999). Replace all crisp digital edges and smooth realistic skin with thick, loose, blurry bare-fingertip and thumb wet oil smudges painted on a glowing backlit frosted-glass sheet, luminous wiped-glass highlights, soft low-clarity 35mm film grain, and tactile hand-painted frame-to-frame brushstroke boil while strictly preserving the exact motion, camera movement, hat with black ribbon, and silhouette.</div>
+      <button class="copy-btn" onclick="copyText('runwayp', this)">一键复制 Runway Aleph 2.0 英文转绘提示词</button>
+    </div>
+  </div>
+  <script>
+    function copyText(id, btn) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '已复制！';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = old; btn.classList.remove('copied'); }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
